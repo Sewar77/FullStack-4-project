@@ -1,29 +1,65 @@
 //crud operation products
-
-import pool from "../config/db.js"
-
-export const createProduct = async ({ name, description, price, stock, image_url, category_id, created_by }) => {
-    const result = await pool.query(`
-        insert into products (name, description, price, stock, image_url, category_id, created_by)
-         values ($1, $2, $3, $4, $5, $6, $7) returning *
-        `, [name, description, price, stock, image_url, category_id, created_by])
-    return result.rows[0] // the last row 
-}
+import pool from "../config/db.js";
+export const createProduct = async ({
+    name,
+    description,
+    price,
+    stock,
+    image_url,
+    category_id,
+    created_by,
+    status,
+}) => {
+    const result = await pool.query(
+        `
+    insert into products (name, description, price, stock, image_url, category_id, created_by, status)
+         values ($1, $2, $3, $4, $5, $6, $7, $8) returning *
+        `,
+        [
+            name,
+            description,
+            price,
+            stock,
+            image_url,
+            category_id,
+            created_by,
+            status,
+        ],
+    );
+    return result.rows[0]; // the last row
+};
 export const getAllProducts = async () => {
     const result = await pool.query(`
-        select * from products
-        `)
-    return result.rows //all rows
-}
-
+        select p.*, c.name as category_name, u.name as created_by_user
+        from products p
+        left join categories c
+        on c.id = p.category_id
+        left join users u
+        on u.id = p.created_by 
+        `);
+    return result.rows; //all rows
+};
+// join
 export const getProductById = async (id) => {
     const result = await pool.query(
-        `select * from products where id=$1`, [id]
-    )
-    return result.rows[0] // only one row
-}
+        `select p.*, c.name as category_name, u.name as created_by_user
+        from products p 
+        left join categories c
+        on c.id = p.category_id 
+        left join users u
+        on u.id = p.created_by       
+        where p.id=$1`,
+        [id],
+    );
+    return result.rows[0]; // only one row
+};
 
-// 
+export const deleteProduct = async (id) => {
+    const result = await pool.query(
+        `delete from products where id=$1 returning *`,
+        [id],
+    );
+    return result.rows[0];
+};
 
-
-
+//update 
