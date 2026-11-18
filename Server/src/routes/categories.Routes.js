@@ -6,3 +6,7 @@ const route = express.Router();
 route.post("/category", validate(categoriesSchema), createCategoryController); // the api test on postman is done!
 // route.get("/categories", geta)
 export default route;
+
+
+// restful api 
+// restful api design pattern 

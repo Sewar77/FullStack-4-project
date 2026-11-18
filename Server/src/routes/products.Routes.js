@@ -10,3 +10,4 @@ route.get("/products", getAllProductsController)
 route.get(`/product/:id`, getProductByIdController) //params
 route.delete(`/product/:id`, deleteProductController) //params
 export default route;
+// clean endpoints
