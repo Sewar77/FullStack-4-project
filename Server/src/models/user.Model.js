@@ -18,8 +18,7 @@ export const getUserById = async (id) => {
 }
 export const getUserByEmail = async (email) => {
   const result = await pool.query(`
-      select id, name, email, role, status, created_at, updated_at
-      from users where email=$1`, [email]) // sql injection 
+      select * from users where email=$1`, [email]) // sql injection 
   // return result.rows
   return result.rows[0] // correct
 }

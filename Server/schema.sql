@@ -10,6 +10,7 @@ create table users(
 	created_at timestamp default current_timestamp, 
 	updated_at timestamp default current_timestamp
 )
+alter table users add column refresh_rokens text
 
 create table categories(
     id serial primary key, 
