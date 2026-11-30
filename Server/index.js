@@ -9,7 +9,7 @@ import helmet from "helmet"
 dotenv.config()
 
 const app = express()
-app.use(express.json());
+app.use(express.json()); // it should json format
 app.use(helmet())
 app.use(cors({
     origin: "http://localhost:5173",

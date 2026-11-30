@@ -1,4 +1,4 @@
-import { createCategory, getCategoryByName } from "../models/categories.Model.js"
+import { createCategory, getAllCategories, getCategoryByName } from "../models/categories.Model.js"
 
 export const createCategoryController = async (req, res) => {
     try {
@@ -14,6 +14,20 @@ export const createCategoryController = async (req, res) => {
             return res.status(400).json({ message: "something went wrong in adding new category, please try again later" })
         }
         return res.status(201).json({ message: "category added successfully", category: newCategory })
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({ message: "internal server error" })
+    }
+}
+
+export const getAllCategoriesController = async (req, res) => {
+    try {
+        const categories = await getAllCategories()
+        if (categories.length === 0) {
+            return res.status(200).json({ message: "no categories yet", categories: [] })
+        }
+        return res.status(200).json({ message: "categories get", categories })
+
     } catch (error) {
         console.log(error)
         return res.status(500).json({ message: "internal server error" })
