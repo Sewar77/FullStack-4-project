@@ -1,4 +1,4 @@
-import { createProduct, deleteProduct, getAllProducts, getProductById } from "../models/products.Model.js"
+import { createProduct, deleteProduct, getAllProducts, getProductByCategoryName, getProductById } from "../models/products.Model.js"
 
 export const createProductController = async (req, res) => {
     try {
@@ -40,7 +40,23 @@ export const getProductByIdController = async (req, res) => {
         return res.status(500).json({ message: "internal server error" })
     }
 }
+export const getProductByCategoryNameController = async (req, res) => {
+    try {
+        const { name } = req.params
+        console.log(name);
 
+        const products = await getProductByCategoryName(name)
+        console.log(products)
+
+        if (products.length === 0) {
+            return res.status(200).json({ message: "no products forthis category" })
+        }
+        return res.status(200).json({ message: " products found. ", products })
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({ message: "internal server error" })
+    }
+}
 export const deleteProductController = async (req, res) => {
     try {
         const { id } = req.params

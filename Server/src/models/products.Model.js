@@ -61,5 +61,16 @@ export const deleteProduct = async (id) => {
     );
     return result.rows[0];
 };
-
+export const getProductByCategoryName = async (name) => {
+    const result = await pool.query(
+        `
+        select p.*, c.name as category_name
+        from products p
+        left join categories c
+        on c.id = p.category_id
+        where c.name = $1
+        `, [name]
+    )
+    return result.rows
+}
 //update 

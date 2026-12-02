@@ -6,6 +6,9 @@ import Login from "./Components/Auth/Login";
 import { Toaster } from "react-hot-toast";
 import AdminLayout from "./Components/Admin/AdminLayout";
 import AdminDashboard from "./Components/Admin/AdminDashboard";
+import Products from "./Components/Products/Products";
+import ProductsCategories from "./Components/Products/ProductsCategories";
+
 function App() {
   return (
     <>
@@ -18,6 +21,11 @@ function App() {
         <Route path="/admin" element={<AdminLayout />}>
           <Route index path="dashboard" element={<AdminDashboard />} />
         </Route>
+        <Route
+          path="/category/:name/products"
+          element={<ProductsCategories />}
+        />
+        <Route path="/products" element={<Products />} />
       </Routes>
     </>
   );
