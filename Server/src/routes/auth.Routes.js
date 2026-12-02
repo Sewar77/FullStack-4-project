@@ -7,6 +7,6 @@ import { createUserSchema, loginSchema } from "../validation/auth.Validation.js"
 const route = express.Router();
 route.post("/auth/register", validate(createUserSchema), createUserController); // the api test on postman is done!
 route.post('/auth/login', validate(loginSchema), login)
-route.post('/refresh', refreshTokensController)
+route.post('/auth/refresh', refreshTokensController)
 export default route;
 

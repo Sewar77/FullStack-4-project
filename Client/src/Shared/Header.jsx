@@ -19,9 +19,10 @@ import {
 import WidgetsIcon from "@mui/icons-material/Widgets";
 import MenuIcon from "@mui/icons-material/Menu";
 import { useNavigate } from "react-router-dom";
-const NAV_ITEMS = ["Home", "Categorties", "Products", "Contact"];
-const NAV_LINKS = ["/", "/categories", "/products", "/contact"];
-const USER_SETTINGS = ["Profile", "Account", "Dashboard", "Logout"];
+const NAV_ITEMS = ["Home", "Categorties", "Products", "Contact", "Login"];
+const NAV_LINKS = ["/", "/categories", "/products", "/contact", "/login"];
+const USER_SETTINGS = ["Register", "Account", "Dashboard", "Logout"];
+const USER_SETTINGS_LINKS = ["/register", "Account", "Dashboard", "Logout"];
 // const links = [
 //   {
 //     item: "home",
@@ -141,9 +142,14 @@ export default function Header() {
                 open={Boolean(anchorElUser)}
                 onClose={handleCloseUserMenu}
               >
-                {USER_SETTINGS.map((setting) => (
+                {USER_SETTINGS.map((setting, idx) => (
                   <MenuItem key={setting} onClick={handleCloseUserMenu}>
-                    <Typography textAlign="center">{setting}</Typography>
+                    <Button
+                      textAlign="center"
+                      onClick={() => navigate(`${USER_SETTINGS_LINKS[idx]}`)}
+                    >
+                      {setting}
+                    </Button>
                   </MenuItem>
                 ))}
               </Menu>
