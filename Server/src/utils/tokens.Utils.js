@@ -34,5 +34,7 @@ export const varifyRefreshTokens = (token) => {
 
 // hash the refesh token
 export const hashRefreshTokens = (token) => {
-  return crypto.createHash("sha256").update(token).digest("hex");
+  const result = crypto.createHash("sha256").update(token).digest("hex");
+  return result
+
 };

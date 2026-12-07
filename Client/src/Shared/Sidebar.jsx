@@ -1,17 +1,19 @@
 import { Box, List, ListItem, ListItemButton } from "@mui/material";
+import { useNavigate } from "react-router-dom";
 
 export default function Sidebar() {
+  const navigate = useNavigate();
   return (
     <>
       <Box
         sx={{
           width: "300px",
-          bgcolor: "whitesmoke",
           height: "100vh",
           fontSize: "25px",
+          backgroundColor: "primary.light",
         }}
       >
-        <List>
+        <List sx={{ color: "background.default" }}>
           <ListItem>
             <ListItemButton>Home</ListItemButton>
           </ListItem>
@@ -19,10 +21,14 @@ export default function Sidebar() {
             <ListItemButton>Manage Users</ListItemButton>
           </ListItem>
           <ListItem>
-            <ListItemButton>Manage Products</ListItemButton>
+            <ListItemButton onClick={() => navigate("/admin/products")}>
+              Manage Products
+            </ListItemButton>
           </ListItem>
           <ListItem>
-            <ListItemButton>Manage Categories</ListItemButton>
+            <ListItemButton onClick={() => navigate("/admin/categories")}>
+              Manage Categories
+            </ListItemButton>
           </ListItem>
           <ListItem>
             <ListItemButton>Manage Messages</ListItemButton>

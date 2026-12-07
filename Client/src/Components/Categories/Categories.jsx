@@ -12,12 +12,14 @@ import Header from "../../Shared/Header";
 import { useLocation, useNavigate } from "react-router-dom";
 
 export default function Categories() {
-  const { categories = [], loading } = useCategories();
+  const { approvedCategories = [], loading } = useCategories();
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
   const isHome = pathname === "/";
-  const displayedCategories = isHome ? categories.slice(0, 5) : categories;
+  const displayedCategories = isHome
+    ? approvedCategories.slice(0, 5)
+    : approvedCategories;
 
   return (
     <>
@@ -61,7 +63,7 @@ export default function Categories() {
               }}
             >
               {displayedCategories.map((cat) => (
-                <ListItem key={cat._id} disablePadding>
+                <ListItem key={cat.id} disablePadding>
                   <ListItemButton
                     onClick={() => navigate(`/category/${cat.name}/products`)}
                     sx={{
@@ -117,7 +119,7 @@ export default function Categories() {
                 </ListItem>
               ))}
 
-              {isHome && categories.length > 5 && (
+              {isHome && approvedCategories.length > 5 && (
                 <ListItem disablePadding>
                   <ListItemButton
                     onClick={() => navigate("/categories")}

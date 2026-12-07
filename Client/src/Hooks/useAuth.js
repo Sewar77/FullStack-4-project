@@ -1,9 +1,12 @@
 import toast from "react-hot-toast";
 import api from "../api";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 export const useAuth = () => {
     const navigate = useNavigate();
+    const [currentUser, setCurrentUser] = useState({})
+    const [loading, setLoading] = useState(true)
     const register = async ({ name, email, password, confirmPassword, role }) => {
         try {
             if (!name || !email || !password || !confirmPassword || !role) {
@@ -25,6 +28,7 @@ export const useAuth = () => {
             navigate("/login");
         } catch (error) {
             console.log(error);
+            toast.error(error?.response?.data.message)
         }
     };
     const login = async ({ email, password }) => {
@@ -39,16 +43,29 @@ export const useAuth = () => {
 
             const role = res.data.user.role;
             if (role === "admin") {
-                navigate("/admin/dashboard");
+                navigate("/admin");
             } else if (role === "trader") {
                 navigate("/trader/dashboard");
             } else {
                 navigate("/");
             }
         } catch (error) {
-            console.error(error);
+            console.log(error);
+            toast.error(error?.response?.data.message)
         }
     };
 
-    return { register, login };
+    const authMe = async () => {
+        try {
+            const res = await api.get('/auth/me')
+
+            setCurrentUser(res.data.currentUser)
+            setLoading(false)
+        } catch (error) {
+            console.error(error);
+            setLoading(false)
+        }
+    }
+
+    return { register, login, authMe, currentUser, loading };
 };

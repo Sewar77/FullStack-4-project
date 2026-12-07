@@ -3,6 +3,7 @@ import api from "../api"
 
 export const useCategories = () => {
     const [categories, setCategories] = useState([])
+    const [approvedCategories, setApprovedCategories] = useState([])
     const [loading, setLoading] = useState(true)
     const getAllCategories = async () => {
         try {
@@ -14,10 +15,20 @@ export const useCategories = () => {
             setLoading(loading)
         }
     }
+    const getAllApprovedCategories = async () => {
+        try {
+            const res = await api.get("/approved/categories")
+            setApprovedCategories(res.data.categories)
+            setLoading(false)
+        } catch (error) {
+            console.log(error)
+            setLoading(loading)
+        }
+    }
     useEffect(() => {
-        getAllCategories()
+        getAllApprovedCategories()
         // run for the code
     }, [])
 
-    return { categories, loading }
+    return { categories, loading, getAllCategories, approvedCategories }
 }

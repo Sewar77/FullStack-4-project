@@ -1,7 +1,7 @@
 export const allwedRoles = (...roles) => {
     return (req, res, next) => {
         try {
-            if (!res.user) {
+            if (!req.user) {
                 return res.status(401).json({ message: "authentication required!" })
             }
             if (!roles.includes(req.user.role)) {

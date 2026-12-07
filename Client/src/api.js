@@ -1,41 +1,42 @@
 import axios from "axios";
 
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
+
 const api = axios.create({
-    baseURL: "http://localhost:3000/api",
+    baseURL: BASE_URL,
     withCredentials: true,
     headers: {
         "Content-Type": "application/json",
     },
 });
-// for only refresh
-const clientApi = axios.create({
-    baseURL: "http://localhost:3000/api",
+
+// Separate instance to avoid infinite interceptor loops
+const refreshApi = axios.create({
+    baseURL: BASE_URL,
     withCredentials: true,
     headers: {
         "Content-Type": "application/json",
     },
 });
-export default api;
-// api, when i send req, if res = 401 (unautherized).
-// when access tokens is invalid
-// refresh tokens => 200 done
-// !200 => logout
+
 let refreshPromise = null;
+
+const EXCLUDED_PATHS = ["/auth/login", "/auth/register", "/auth/refresh"];
+
 api.interceptors.response.use(
     (response) => response,
     async (error) => {
         const originalRequest = error.config;
-
         const status = error.response?.status;
-        const url = originalRequest?.url;
+        const url = originalRequest?.url || "";
 
-        const paths = ["/auth/login", "/auth/register", "/auth/refresh"];
-        const isExcluded = paths.some((path) => url.startsWith(path));
+        const isExcluded = EXCLUDED_PATHS.some((path) => url.includes(path));
+
         if (
             status !== 401 ||
             !originalRequest ||
             isExcluded ||
-            originalRequest._retry // prevent infinte loop
+            originalRequest._retry
         ) {
             return Promise.reject(error);
         }
@@ -44,14 +45,21 @@ api.interceptors.response.use(
 
         try {
             if (!refreshPromise) {
-                refreshPromise = clientApi
-                    .post("/auth/refresh")
-                    .finally(() => (refreshPromise = null));
+                refreshPromise = refreshApi.post("/auth/refresh").finally(() => {
+                    refreshPromise = null;
+                });
             }
-            await refreshPromise; // await all the same req
+
+            await refreshPromise;
+
+            // Retry the original failed request
             return api(originalRequest);
-        } catch (error) {
-            return Promise.reject(error);
+        } catch (refreshError) {
+            // Handle logout here when refresh fails (e.g., refresh token expired)
+            // window.location.href = '/login';
+            return Promise.reject(refreshError);
         }
     },
 );
+
+export default api;

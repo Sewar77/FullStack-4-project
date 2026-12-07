@@ -53,7 +53,16 @@ export const getProductById = async (id) => {
     );
     return result.rows[0]; // only one row
 };
-
+export const getAllApprovedProducts = async () => {
+    const result = await pool.query(
+        `select p.*, c.name as category_name
+        from products p 
+        left join categories c
+        on c.id = p.category_id    
+        where p.status='approved'`,
+    );
+    return result.rows;
+};
 export const deleteProduct = async (id) => {
     const result = await pool.query(
         `delete from products where id=$1 returning *`,

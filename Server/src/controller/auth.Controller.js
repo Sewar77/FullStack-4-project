@@ -85,20 +85,22 @@ export const login = async (req, res) => {
         if (!save) {
             return res.status(403).json({ message: "you account not active" });
         }
-        const isPrduction = process.env.NODE_ENV === "production";
+        const isProduction = process.env.NODE_ENV === "production";
         // save access, refresh tokens in cookie
         res.cookie("refreshTokens", refreshTokens, {
             httpOnly: true,
-            secure: isPrduction,
-            samesite: "static",
-            maxAge: 7 * 24 * 60 * 60 * 1000, // ml - 7 days
+            secure: isProduction, // Fixed typo
+            sameSite: "strict", // Fixed camelCase & changed "static" to "strict"
+            maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
         });
+
         res.cookie("accessTokens", accessTokens, {
             httpOnly: true,
-            secure: isPrduction,
-            samesite: "static",
-            maxAge: 15 * 60 * 1000, // ml - 15m
+            secure: isProduction, // Fixed typo
+            sameSite: "strict", // Fixed camelCase & changed "static" to "strict"
+            maxAge: 15 * 60 * 1000, // 15 minutes
         });
+
         return res.status(200).json({ message: "login successfuylly", user });
     } catch (error) {
         console.log(error);
@@ -108,53 +110,133 @@ export const login = async (req, res) => {
 
 export const refreshTokensController = async (req, res) => {
     try {
-        // read refreshtokens => cookie
-        const oldRefreshTokens = res.cookies?.refreshTokens;
-        if (!oldRefreshTokens) {
-            return res.status(401).json({ message: "you dont have access" });
-        }
-        // varify refresh token
-        let docoded = varifyRefreshTokens(oldRefreshTokens); // secuty high
+        // 1. Read refresh token
+        const oldRefreshTokens = req.cookies?.refreshTokens;
 
-        // generate new access and refresh tokens
-        const newAccessTokens = generateAccessTokens(user); // generate new tokens
+        if (!oldRefreshTokens) {
+            return res.status(401).json({
+                message: "Refresh token is required",
+            });
+        }
+
+        // 2. Verify refresh token
+        let decoded;
+
+        try {
+            decoded = varifyRefreshTokens(oldRefreshTokens);
+        } catch (error) {
+            return res.status(401).json({
+                message: "Invalid or expired refresh token",
+            });
+        }
+
+        // 3. Read user ID
+        const userId = decoded.user.id;
+
+        // 4. Get updated user data
+        const currentUser = await getUserById(userId);
+
+        if (!currentUser) {
+            return res.status(401).json({
+                message: "User not found",
+            });
+        }
+
+        // 5. Check account status
+        if (currentUser.status !== "approved") {
+            return res.status(403).json({
+                message: "Your account is not active",
+            });
+        }
+
+        // 6. Prepare safe payload
+        const user = {
+            id: currentUser.id,
+            name: currentUser.name,
+            email: currentUser.email,
+            role: currentUser.role,
+        };
+
+        // 7. Generate new tokens
+        const newAccessTokens = generateAccessTokens(user);
         const newRefreshTokens = generateRefreshTokens(user);
-        // hash new refresh tokens
+
+        // 8. Hash refresh tokens
+        const hashedOldRefreshTokens = hashRefreshTokens(oldRefreshTokens);
+
         const hashedNewRefreshTokens = hashRefreshTokens(newRefreshTokens);
 
-        const userId = Number(docoded.user.id);
-        // refrsh old tokens, read user id fro old token, and rotate the refresh token
-        const hashedOldRefreshTokens = hashRefreshTokens(oldRefreshTokens);
-        const saveNewRefreshTokens = await rotateRefrehTokens(
-            id,
+        // 9. Rotate refresh token
+        const rotated = await rotateRefrehTokens(
+            userId,
             hashedOldRefreshTokens,
             hashedNewRefreshTokens,
         );
 
-        // save in cookies 
-        if (!saveNewRefreshTokens) {
-            return res.status(401).json({ message: "refresh tokens is inavelid" })
+        if (!rotated) {
+            return res.status(401).json({
+                message: "Refresh token is invalid or revoked",
+            });
         }
-        const isPrduction = process.env.NODE_ENV === "production";
-        // save access, refresh tokens in cookie
-        res.cookie("refreshTokens", newRefreshTokens, {
-            httpOnly: true,
-            secure: isPrduction,
-            samesite: "static",
-            maxAge: 7 * 24 * 60 * 60 * 1000, // ml - 7 days
-        });
-        res.cookie("accessTokens", newAccessTokens, {
-            httpOnly: true,
-            secure: isPrduction,
-            samesite: "static",
-            maxAge: 15 * 60 * 1000, // ml - 15m
-        });
-        // send respponse
-        return res.status(200).json({ message: "tokens refreshed successfully" })
 
-        const user = await getUserById(userId);
+        // 10. Cookie configuration
+        const isProduction = process.env.NODE_ENV === "production";
+
+        const cookieOptions = {
+            httpOnly: true,
+            secure: isProduction,
+            sameSite: "strict",
+            path: "/",
+        };
+
+        // 11. Set new cookies
+        res.cookie("refreshTokens", newRefreshTokens, {
+            ...cookieOptions,
+            maxAge: 7 * 24 * 60 * 60 * 1000,
+        });
+
+        res.cookie("accessTokens", newAccessTokens, {
+            ...cookieOptions,
+            maxAge: 15 * 60 * 1000,
+        });
+
+        // 12. Send response
+        return res.status(200).json({
+            message: "Tokens refreshed successfully",
+        });
     } catch (error) {
-        console.log(error);
-        return res.status(500).json({ message: "internal server error" });
+        console.error(error);
+
+        return res.status(500).json({
+            message: "Internal server error",
+        });
+    }
+};
+
+export const authMe = async (req, res) => {
+    try {
+        const currentUser = await getUserById(req.user?.id);
+
+        if (!currentUser) {
+            return res.status(404).json({
+                message: "User not found",
+            });
+        }
+
+        return res.status(200).json({
+            currentUser: {
+                id: currentUser.id,
+                name: currentUser.name,
+                email: currentUser.email,
+                role: currentUser.role,
+                status: currentUser.status,
+            },
+        });
+    } catch (error) {
+        console.error(error);
+
+        return res.status(500).json({
+            message: "Internal server error",
+        });
     }
 };

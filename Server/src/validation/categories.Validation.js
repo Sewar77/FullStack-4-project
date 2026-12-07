@@ -12,7 +12,5 @@ export const categoriesSchema = Joi.object({
     "string.base": "Name must be a string",
     "string.min": "Name must be at least 3 characters long",
   }),
-  status: Joi.string()
-    .valid("approved", "rejected", "pending")
-    .default("approved"),
+
 });

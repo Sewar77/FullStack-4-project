@@ -5,18 +5,20 @@ import productRoutes from "./src/routes/products.Routes.js"
 import userRoutes from "./src/routes/user.Routes.js"
 import authRoutes from "./src/routes/auth.Routes.js"
 import cors from "cors"
+import cookieParser from "cookie-parser"
 import helmet from "helmet"
 dotenv.config()
 
 const app = express()
-app.use(express.json()); // it should json format
+
 app.use(helmet())
 app.use(cors({
     origin: "http://localhost:5173",
     methods: ['PUT', 'GET', 'POST', 'DELETE', 'PATCH'],
     credentials: true
 }))
-
+app.use(express.json()); // it should json format
+app.use(cookieParser())
 const port = process.env.PORT;
 
 app.use('/api', categoryRoutes)

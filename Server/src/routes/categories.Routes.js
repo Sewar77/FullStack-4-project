@@ -6,7 +6,8 @@ import { protect } from "../middleware/protect.Middleware.js";
 import { allwedRoles } from "../middleware/allowedRoles.Middleware.js";
 const route = express.Router();
 route.post("/category", protect, allwedRoles('admin', 'trader'), validate(categoriesSchema), createCategoryController); // the api test on postman is done!
-route.get("/categories", getAllCategoriesController)
+route.get("/categories", protect, allwedRoles('admin'), getAllCategoriesController)
+route.get("/approved/categories", getAllCategoriesController)
 export default route;
 
 

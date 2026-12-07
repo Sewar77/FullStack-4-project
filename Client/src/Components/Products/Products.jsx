@@ -13,15 +13,15 @@ import { useProducts } from "../../Hooks/useProducts";
 import Header from "../../Shared/Header";
 
 export default function Products() {
-  const { products, loading } = useProducts();
-  console.log(products);
+  const { approvedProducts, loading } = useProducts();
+
   return (
     <>
       <Header />
       <Container>
         <Box>
           {loading && <LinearProgress />}
-          {!loading && products.length === 0 && (
+          {!loading && approvedProducts.length === 0 && (
             <Typography variant="h4">NO Products Yet</Typography>
           )}
           <List
@@ -33,9 +33,9 @@ export default function Products() {
               // flexWrap: "wrap",
             }}
           >
-            {products.map((cat) => {
+            {approvedProducts.map((cat) => {
               return (
-                <ListItem>
+                <ListItem key={cat.id}>
                   <ListItemButton
                     sx={{
                       border: "1px solid black",
@@ -50,7 +50,7 @@ export default function Products() {
                 </ListItem>
               );
             })}
-            {products.length !== 0 && (
+            {approvedProducts.length !== 0 && (
               <ListItem>
                 <ListItemButton
                   sx={{

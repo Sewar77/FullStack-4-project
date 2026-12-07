@@ -11,9 +11,7 @@ export const productsSchema = Joi.object({
         "string.base": "Name must be a string",
         "string.min": "Name must be at least 3 characters long",
     }),
-    status: Joi.string()
-        .valid("approved", "rejected", "pending")
-        .default("approved"),
+
     price: Joi.number().min(1).default(1).messages({
         "number.base": "Price must be a valid number",
         "number.min": "Price must be at least {#limit}",
