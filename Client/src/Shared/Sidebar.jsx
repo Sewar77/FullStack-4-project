@@ -11,6 +11,7 @@ export default function Sidebar() {
           height: "100vh",
           fontSize: "25px",
           backgroundColor: "primary.light",
+          position: "fixed",
         }}
       >
         <List sx={{ color: "background.default" }}>

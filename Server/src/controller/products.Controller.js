@@ -16,9 +16,8 @@ export const createProductController = async (req, res) => {
       stock,
       image_url,
       category_id,
-      created_by,
     } = req.body;
-
+    const created_by = req.user.id
     let status = "pending";
     if (role === "admin") {
       status = "approved";

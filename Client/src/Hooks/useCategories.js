@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import api from "../api"
-
+import toast from "react-hot-toast"
 export const useCategories = () => {
     const [categories, setCategories] = useState([])
     const [approvedCategories, setApprovedCategories] = useState([])
@@ -25,10 +25,23 @@ export const useCategories = () => {
             setLoading(loading)
         }
     }
+    const addCategory = async (data) => {
+        try {
+            console.log(data);
+
+            const res = await api.post('/category', data)
+            toast.success(res.data.message)
+            getAllCategories()
+        } catch (error) {
+            console.log(error.response.data.data)
+            toast.error(error.response.data.data || error.response.data.message)
+        }
+
+    }
     useEffect(() => {
         getAllApprovedCategories()
         // run for the code
     }, [])
 
-    return { categories, loading, getAllCategories, approvedCategories }
+    return { categories, loading, getAllCategories, approvedCategories, addCategory }
 }

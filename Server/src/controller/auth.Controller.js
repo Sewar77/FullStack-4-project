@@ -215,6 +215,7 @@ export const refreshTokensController = async (req, res) => {
 
 export const authMe = async (req, res) => {
     try {
+
         const currentUser = await getUserById(req.user?.id);
 
         if (!currentUser) {

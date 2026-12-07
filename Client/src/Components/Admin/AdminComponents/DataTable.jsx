@@ -1,5 +1,6 @@
 import {
   Box,
+  Chip,
   Table,
   TableBody,
   TableCell,
@@ -11,7 +12,23 @@ import {
 export default function DataTable({ data = [] }) {
   const dataHead = data.length > 0 ? Object.keys(data[0]) : [];
   const dataBody = data.length > 0 ? Object.values(data) : [];
-  console.log(dataBody);
+  const formatValue = (value, header) => {
+    if (value === null) return "-";
+    const dates = ["created_at", "updated_at"];
+    const statusColor = {
+      approved: "success",
+      pending: "warning",
+      rejected: "error",
+    };
+    if (dates.includes(header)) {
+      return new Date(value).toLocaleString();
+    }
+    if (header === "status") {
+      return <Chip label={value} color={statusColor[value].toLowerCase()} />;
+    }
+    return value;
+  };
+
   return (
     <>
       {dataHead.length === 0 && <Typography>NO PRODUCTS</Typography>}
@@ -25,12 +42,16 @@ export default function DataTable({ data = [] }) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {dataBody.map((item, idx) => {
-              console.log(item);
-              console.log(dataHead);
+            {data.map((item) => {
               return (
-                <TableRow key={idx}>
-                  <TableCell>{item.dataHead}</TableCell>
+                <TableRow key={item.id}>
+                  {dataHead.map((header) => {
+                    return (
+                      <TableCell key={header}>
+                        {formatValue(item[header], header)}
+                      </TableCell>
+                    );
+                  })}
                 </TableRow>
               );
             })}

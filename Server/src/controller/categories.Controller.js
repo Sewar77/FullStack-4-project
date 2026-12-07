@@ -3,6 +3,8 @@ import { createCategory, getAllApprovedCategories, getAllCategories, getCategory
 export const createCategoryController = async (req, res) => {
     try {
         const { name, description } = req.body // validate already 
+        console.log(req.body);
+
         const isExist = await getCategoryByName(name)
         if (isExist) {
             return res.status(409).json({ message: "category name already exist!" })

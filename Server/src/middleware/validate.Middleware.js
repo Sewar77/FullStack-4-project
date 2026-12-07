@@ -10,8 +10,8 @@ export const validate = (schema) => {
         )
         if (error) {
             return res.status(400).json({
-                success: false,
-                errors: error.details.map(err => err.message)
+                data: error.details.map(err => err.message),
+                message: "validate error"
             })
         }
         //in case no error
