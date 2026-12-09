@@ -1,23 +1,21 @@
 import { Box, Typography } from "@mui/material";
 import { useCategories } from "../../../../Hooks/useCategories";
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import DataTable from "../../AdminComponents/DataTable";
 import Title from "../../AdminComponents/Title";
 import AddButton from "../../AdminComponents/Buttons/AddButton";
 import AddForm from "../../AdminComponents/Forms/AddForm";
+import ConfirmDeleteModal from "../../AdminComponents/Modal/ConfirmDeleteModal";
 export default function ManageCategories() {
   const { categories, getAllCategories } = useCategories();
-  console.log(categories);
   useEffect(() => {
     getAllCategories();
   }, []);
-
   const [openAddForm, setOpenAddForm] = useState(false);
   const handlCick = () => {
-    console.log(3);
-
     setOpenAddForm(!openAddForm);
   };
+
   return (
     <>
       <Box sx={{ my: 3 }}>
@@ -40,8 +38,9 @@ export default function ManageCategories() {
             <AddForm data={categories} title={"Categories"} />
           </Box>
         )}
-        <DataTable data={categories} />
+        <DataTable title="Categories" data={categories} />
       </Box>
     </>
   );
 }
+// props drilling

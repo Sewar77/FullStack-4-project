@@ -27,8 +27,6 @@ export const useCategories = () => {
     }
     const addCategory = async (data) => {
         try {
-            console.log(data);
-
             const res = await api.post('/category', data)
             toast.success(res.data.message)
             getAllCategories()
@@ -38,10 +36,20 @@ export const useCategories = () => {
         }
 
     }
+    const deleteCategory = async (id) => {
+        try {
+            const res = await api.delete(`/category/${id}`)
+            toast.success(res.data.message)
+            getAllCategories()
+        } catch (error) {
+            console.log(error.response.data.data)
+            toast.error(error.response.data.data || error.response.data.message)
+        }
+    }
     useEffect(() => {
         getAllApprovedCategories()
         // run for the code
     }, [])
 
-    return { categories, loading, getAllCategories, approvedCategories, addCategory }
+    return { categories, loading, getAllCategories, approvedCategories, addCategory, deleteCategory }
 }

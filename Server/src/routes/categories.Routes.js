@@ -1,5 +1,5 @@
 import express from "express";
-import { createCategoryController, getAllCategoriesController } from "../controller/categories.Controller.js";
+import { createCategoryController, deleteCategoryController, getAllCategoriesController } from "../controller/categories.Controller.js";
 import { validate } from "../middleware/validate.Middleware.js";
 import { categoriesSchema } from "../validation/categories.Validation.js";
 import { protect } from "../middleware/protect.Middleware.js";
@@ -8,6 +8,7 @@ const route = express.Router();
 route.post("/category", protect, allwedRoles('admin', 'trader'), validate(categoriesSchema), createCategoryController); // the api test on postman is done!
 route.get("/categories", protect, allwedRoles('admin'), getAllCategoriesController)
 route.get("/approved/categories", getAllCategoriesController)
+route.delete('/category/:id', protect, allwedRoles("admin"), deleteCategoryController)
 export default route;
 
 

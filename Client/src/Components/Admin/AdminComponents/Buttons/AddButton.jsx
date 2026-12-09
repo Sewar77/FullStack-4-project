@@ -9,7 +9,7 @@ export default function AddButton({ data, open, isOpen }) {
         ) : (
           <Box sx={{ alignItems: "center", alignContent: "center" }}>
             <AddIcon />
-            Add {data}
+            {data}
           </Box>
         )}
       </Button>

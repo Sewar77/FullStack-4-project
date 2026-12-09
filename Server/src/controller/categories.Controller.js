@@ -1,4 +1,4 @@
-import { createCategory, getAllApprovedCategories, getAllCategories, getCategoryByName } from "../models/categories.Model.js"
+import { createCategory, deleteCategory, getAllApprovedCategories, getAllCategories, getCategoryByName } from "../models/categories.Model.js"
 
 export const createCategoryController = async (req, res) => {
     try {
@@ -48,6 +48,19 @@ export const getAllApprovedCategoriesController = async (req, res) => {
         }
         return res.status(200).json({ message: "categories get", categories })
 
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({ message: "internal server error" })
+    }
+}
+export const deleteCategoryController = async (req, res) => {
+    try {
+        const { id } = req.params
+        const category = await deleteCategory(id)
+        if (!category) {
+            return res.status(404).json({ message: "category could not fe found to delete" })
+        }
+        return res.status(200).json({ message: "category deleted successfully" })
     } catch (error) {
         console.log(error)
         return res.status(500).json({ message: "internal server error" })

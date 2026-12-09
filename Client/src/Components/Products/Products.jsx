@@ -14,7 +14,7 @@ import Header from "../../Shared/Header";
 
 export default function Products() {
   const { approvedProducts, loading } = useProducts();
-
+ 
   return (
     <>
       <Header />
