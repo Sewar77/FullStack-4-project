@@ -1,5 +1,5 @@
 import express from "express";
-import { createCategoryController, deleteCategoryController, getAllCategoriesController } from "../controller/categories.Controller.js";
+import { createCategoryController, deleteCategoryController, getAllCategoriesController, updateCategoryController } from "../controller/categories.Controller.js";
 import { validate } from "../middleware/validate.Middleware.js";
 import { categoriesSchema } from "../validation/categories.Validation.js";
 import { protect } from "../middleware/protect.Middleware.js";
@@ -9,6 +9,7 @@ route.post("/category", protect, allwedRoles('admin', 'trader'), validate(catego
 route.get("/categories", protect, allwedRoles('admin'), getAllCategoriesController)
 route.get("/approved/categories", getAllCategoriesController)
 route.delete('/category/:id', protect, allwedRoles("admin"), deleteCategoryController)
+route.put('/category/:id', protect, allwedRoles("admin"), updateCategoryController)
 export default route;
 
 

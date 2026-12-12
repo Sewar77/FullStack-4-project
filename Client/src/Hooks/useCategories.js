@@ -29,7 +29,7 @@ export const useCategories = () => {
         try {
             const res = await api.post('/category', data)
             toast.success(res.data.message)
-            getAllCategories()
+            await getAllCategories()
         } catch (error) {
             console.log(error.response.data.data)
             toast.error(error.response.data.data || error.response.data.message)
@@ -40,7 +40,17 @@ export const useCategories = () => {
         try {
             const res = await api.delete(`/category/${id}`)
             toast.success(res.data.message)
-            getAllCategories()
+            await getAllCategories()
+        } catch (error) {
+            console.log(error.response.data.data)
+            toast.error(error.response.data.data || error.response.data.message)
+        }
+    }
+    const updateCategory = async (id, newData) => {
+        try {
+            const res = await api.put(`/category/${id}`, newData)
+            toast.success(res.data.message)
+            await getAllCategories()
         } catch (error) {
             console.log(error.response.data.data)
             toast.error(error.response.data.data || error.response.data.message)
@@ -51,5 +61,5 @@ export const useCategories = () => {
         // run for the code
     }, [])
 
-    return { categories, loading, getAllCategories, approvedCategories, addCategory, deleteCategory }
+    return { categories, loading, getAllCategories, approvedCategories, updateCategory, addCategory, deleteCategory }
 }

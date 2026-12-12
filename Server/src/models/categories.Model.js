@@ -55,12 +55,12 @@ export const deleteCategory = async (id) => {
     return result.rows[0];
 };
 
-export const updateCategory = async (id, name, description) => {
+export const updateCategory = async ({ id, name, description, status, updated_at }) => {
     const result = await pool.query(
         `
-        update categories set name=$1, description=$2 where id=$3 returning *
+        update categories set name=$1, description=$2, status=$3, updated_at=$4 where id=$5 returning *
         `,
-        [name, description, id],
+        [name, description, status, updated_at, id],
     );
     return result.rows[0];
 };

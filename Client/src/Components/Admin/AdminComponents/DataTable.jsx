@@ -16,11 +16,11 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import { useState } from "react";
 import { useCategories } from "../../../Hooks/useCategories";
 import ConfirmDeleteModal from "./Modal/ConfirmDeleteModal";
+import EditModal from "./Modal/EditModal";
 export default function DataTable({ data = [], title }) {
   const dataHead = data.length > 0 ? Object.keys(data[0]) : [];
-  const dataBody = data.length > 0 ? Object.values(data) : [];
   const [item, setItem] = useState("");
-  const { deleteCategory } = useCategories();
+  const { deleteCategory, updateCategory } = useCategories();
   const handleDelete = () => {
     if (item && title === "Categories") {
       deleteCategory(item);
@@ -28,7 +28,14 @@ export default function DataTable({ data = [], title }) {
     setItem("");
     setOpen(false);
   };
-  const formatValue = (value, header) => {
+  const handleEdit = (id, newData) => {
+    if (title === "Categories") {
+      updateCategory(id, newData);
+    }
+    setEditedItem("");
+    setOpenEditModal(false);
+  };
+  const formatValue = (value, header, idx) => {
     if (value === null) return "-";
     const dates = ["created_at", "updated_at"];
     const statusColor = {
@@ -41,7 +48,7 @@ export default function DataTable({ data = [], title }) {
     }
     // task
     if (header === "id") {
-      return;
+      return idx + 1;
     }
     if (header === "status") {
       return <Chip label={value} color={statusColor[value].toLowerCase()} />;
@@ -49,6 +56,8 @@ export default function DataTable({ data = [], title }) {
     return value;
   };
   const [open, setOpen] = useState(false);
+  const [openEditModal, setOpenEditModal] = useState(false);
+  const [editedItem, setEditedItem] = useState({});
   return (
     <>
       {dataHead.length === 0 && <Typography>NO PRODUCTS</Typography>}
@@ -69,13 +78,18 @@ export default function DataTable({ data = [], title }) {
                   {dataHead.map((header) => {
                     return (
                       <TableCell key={header}>
-                        {formatValue(item[header], header)}
+                        {formatValue(item[header], header, idx)}
                       </TableCell>
                     );
                   })}
                   <TableCell>
                     <Tooltip title="Edit">
-                      <Button>
+                      <Button
+                        onClick={() => (
+                          setOpenEditModal(true),
+                          setEditedItem(item)
+                        )}
+                      >
                         <EditIcon />
                       </Button>
                     </Tooltip>
@@ -96,6 +110,13 @@ export default function DataTable({ data = [], title }) {
         handleClose={() => setOpen(false)}
         item={"categry"}
         handleConfirmDelete={handleDelete}
+      />
+      <EditModal
+        open={openEditModal}
+        handleClose={() => setOpenEditModal(false)}
+        title={"Categories"}
+        data={editedItem}
+        handleEdit={handleEdit}
       />
     </>
   );

@@ -1,4 +1,4 @@
-import { createCategory, deleteCategory, getAllApprovedCategories, getAllCategories, getCategoryByName } from "../models/categories.Model.js"
+import { createCategory, deleteCategory, getAllApprovedCategories, getAllCategories, getCategoryByName, updateCategory } from "../models/categories.Model.js"
 
 export const createCategoryController = async (req, res) => {
     try {
@@ -61,6 +61,31 @@ export const deleteCategoryController = async (req, res) => {
             return res.status(404).json({ message: "category could not fe found to delete" })
         }
         return res.status(200).json({ message: "category deleted successfully" })
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({ message: "internal server error" })
+    }
+}
+
+export const updateCategoryController = async (req, res) => {
+    try {
+        const { id } = req.params
+        const { name, description, status } = req.body
+        console.log(req.body)
+        if (name) {
+            const existingCategory = await getCategoryByName(name);
+            if (existingCategory && String(existingCategory.id) !== String(id)) {
+                return res.status(409).json({
+                    message: "Please choose another name because it already exists!"
+                });
+            }
+        }
+        const updated_at = new Date()
+        const category = await updateCategory({ id, name, description, status, updated_at })
+        if (!category) {
+            return res.status(404).json({ message: "category could not fe found to update" })
+        }
+        return res.status(200).json({ message: "category updated successfully", category })
     } catch (error) {
         console.log(error)
         return res.status(500).json({ message: "internal server error" })
