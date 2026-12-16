@@ -29,8 +29,5 @@ export const productsSchema = Joi.object({
         "number.base": "Category ID must be a number",
         "any.required": "Category ID is required",
     }),
-    created_by: Joi.number().required().messages({
-        "number.base": "Created by must be a number",
-        "any.required": "Created by is required",
-    }),
+
 });

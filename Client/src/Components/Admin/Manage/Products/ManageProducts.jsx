@@ -6,7 +6,7 @@ import { useProducts } from "../../../../Hooks/useProducts";
 import AddButton from "../../AdminComponents/Buttons/AddButton";
 import AddForm from "../../AdminComponents/Forms/AddForm";
 export default function ManageProducts() {
-  const { products, getAllProducts } = useProducts();
+  const { products, getAllProducts, addProduct } = useProducts();
   useEffect(() => {
     getAllProducts();
   }, []);
@@ -30,10 +30,14 @@ export default function ManageProducts() {
         </Box>
         {openAddForm && (
           <Box>
-            <AddForm data={products} title={"Products"} />
+            <AddForm
+              data={products}
+              title={"Products"}
+              onClose={setOpenAddForm}
+            />
           </Box>
         )}
-        <DataTable data={products} />
+        <DataTable data={products} title={"Products"} />
       </Box>
     </>
   );

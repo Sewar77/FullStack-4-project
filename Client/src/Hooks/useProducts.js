@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../api";
+import toast from "react-hot-toast";
 
 export const useProducts = () => {
     const [products, setProducts] = useState([]);
@@ -35,6 +36,46 @@ export const useProducts = () => {
             setLoading(false);
         }
     };
+    const addProduct = async ({
+        name,
+        description,
+        price,
+        stock,
+        image_url,
+        category_id,
+    }) => {
+        try {
+            const res = await api.post("/product", {
+                name,
+                description,
+                price,
+                stock,
+                image_url,
+                category_id,
+            });
+            console.log(res);
+
+            setLoading(false);
+            toast.success(res.data.message)
+            await getAllProducts();
+        } catch (error) {
+            console.log(error);
+            setLoading(false);
+        }
+    };
+    const deleteProduct = async (id) => {
+        try {
+            console.log(id);
+            const res = await api.delete(`/product/${id}`)
+            await getAllProducts()
+            toast.success(res.data.message)
+            setLoading(false)
+        } catch (error) {
+            console.log(error);
+            setLoading(false);
+        }
+    }
+
     useEffect(() => {
         getAllApprovedProducts();
     }, []);
@@ -45,6 +86,7 @@ export const useProducts = () => {
         getAllProductsByCatName,
         getAllApprovedProducts,
         approvedProducts,
-        getAllProducts
+        getAllProducts,
+        addProduct, deleteProduct
     };
 };

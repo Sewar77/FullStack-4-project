@@ -7,7 +7,6 @@ export default function Sidebar() {
     <>
       <Box
         sx={{
-          width: "300px",
           height: "100vh",
           fontSize: "25px",
           backgroundColor: "primary.light",

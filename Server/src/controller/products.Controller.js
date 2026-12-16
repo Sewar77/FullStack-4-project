@@ -17,8 +17,10 @@ export const createProductController = async (req, res) => {
       image_url,
       category_id,
     } = req.body;
+
     const created_by = req.user.id
     let status = "pending";
+    const role = req.user.role;
     if (role === "admin") {
       status = "approved";
     }
@@ -32,7 +34,7 @@ export const createProductController = async (req, res) => {
       created_by,
       status,
     });
-    const role = req.user.role;
+
     if (!product) {
       return res
         .status(500)
@@ -46,7 +48,6 @@ export const createProductController = async (req, res) => {
     return res.status(500).json({ message: "internal server error" });
   }
 };
-
 export const getAllProductsController = async (req, res) => {
   try {
     const products = await getAllProducts();
@@ -108,6 +109,8 @@ export const getProductByCategoryNameController = async (req, res) => {
 export const deleteProductController = async (req, res) => {
   try {
     const { id } = req.params;
+    console.log(id);
+
     const product = await getProductById(id);
     if (!product) {
       return res.status(404).json({ message: "product is not found!" });

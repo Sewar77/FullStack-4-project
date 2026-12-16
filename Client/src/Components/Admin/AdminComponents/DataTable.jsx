@@ -2,6 +2,8 @@ import {
   Box,
   Button,
   Chip,
+  IconButton,
+  Paper,
   Table,
   TableBody,
   TableCell,
@@ -17,19 +19,31 @@ import { useState } from "react";
 import { useCategories } from "../../../Hooks/useCategories";
 import ConfirmDeleteModal from "./Modal/ConfirmDeleteModal";
 import EditModal from "./Modal/EditModal";
+import { useProducts } from "../../../Hooks/useProducts";
 export default function DataTable({ data = [], title }) {
   const dataHead = data.length > 0 ? Object.keys(data[0]) : [];
   const [item, setItem] = useState("");
   const { deleteCategory, updateCategory } = useCategories();
+  const { deleteProduct } = useProducts();
   const handleDelete = () => {
+    console.log(item, title);
+
     if (item && title === "Categories") {
+      console.log(item);
       deleteCategory(item);
+    }
+    if (item && title === "Products") {
+      console.log(item);
+      deleteProduct(item);
     }
     setItem("");
     setOpen(false);
   };
   const handleEdit = (id, newData) => {
     if (title === "Categories") {
+      updateCategory(id, newData);
+    }
+    if (title === "Products") {
       updateCategory(id, newData);
     }
     setEditedItem("");
@@ -61,54 +75,92 @@ export default function DataTable({ data = [], title }) {
   return (
     <>
       {dataHead.length === 0 && <Typography>NO PRODUCTS</Typography>}
-      <TableContainer>
-        <Table>
+      <TableContainer
+        component={Paper}
+        sx={{
+          width: "100%",
+          overflowX: "scroll", // Enables horizontal scroll on small screens
+        }}
+      >
+        <Table sx={{ minWidth: 650 }} aria-label="responsive data table">
           <TableHead>
             <TableRow>
               {dataHead.map((header) => (
-                <TableCell key={header}>{header}</TableCell>
+                <TableCell key={header} sx={{ whiteSpace: "nowrap" }}>
+                  {header}
+                </TableCell>
               ))}
-              <TableCell>ACTIONS</TableCell>
+              <TableCell
+                align="right"
+                sx={{
+                  position: "sticky",
+                  right: 0,
+                  backgroundColor: "background.paper",
+                  zIndex: 2,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                ACTIONS
+              </TableCell>
             </TableRow>
           </TableHead>
+
           <TableBody>
-            {data.map((item, idx) => {
-              return (
-                <TableRow key={item.id}>
-                  {dataHead.map((header) => {
-                    return (
-                      <TableCell key={header}>
-                        {formatValue(item[header], header, idx)}
-                      </TableCell>
-                    );
-                  })}
-                  <TableCell>
+            {data.map((item, idx) => (
+              <TableRow key={item.id} hover>
+                {dataHead.map((header) => (
+                  <TableCell key={header} sx={{ whiteSpace: "nowrap" }}>
+                    {formatValue(item[header], header, idx)}
+                  </TableCell>
+                ))}
+
+                {/* Sticky Actions Cell */}
+                <TableCell
+                  align="right"
+                  sx={{
+                    position: "sticky",
+                    right: 0,
+                    backgroundColor: "background.paper",
+                    zIndex: 1,
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  <Box sx={{ display: "inline-flex", gap: 0.5 }}>
                     <Tooltip title="Edit">
-                      <Button
-                        onClick={() => (
-                          setOpenEditModal(true),
-                          setEditedItem(item)
-                        )}
+                      <IconButton
+                        size="small"
+                        color="primary"
+                        onClick={() => {
+                          setOpenEditModal(true);
+                          setEditedItem(item);
+                        }}
                       >
-                        <EditIcon />
-                      </Button>
+                        <EditIcon fontSize="small" />
+                      </IconButton>
                     </Tooltip>
                     <Tooltip title="Delete">
-                      <Button onClick={() => (setOpen(true), setItem(item.id))}>
-                        <DeleteIcon />
-                      </Button>
+                      <IconButton
+                        size="small"
+                        color="error"
+                        onClick={() => {
+                          setOpen(true);
+                          setItem(item.id);
+                        }}
+                      >
+                        <DeleteIcon fontSize="small" />
+                      </IconButton>
                     </Tooltip>
-                  </TableCell>
-                </TableRow>
-              );
-            })}
+                  </Box>
+                </TableCell>
+              </TableRow>
+            ))}
           </TableBody>
         </Table>
       </TableContainer>
       <ConfirmDeleteModal
         open={open}
         handleClose={() => setOpen(false)}
-        item={"categry"}
+        item={title}
         handleConfirmDelete={handleDelete}
       />
       <EditModal

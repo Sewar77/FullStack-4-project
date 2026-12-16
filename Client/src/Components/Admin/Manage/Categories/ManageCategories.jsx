@@ -15,7 +15,6 @@ export default function ManageCategories() {
   const handlCick = () => {
     setOpenAddForm(!openAddForm);
   };
-
   return (
     <>
       <Box sx={{ my: 3 }}>
@@ -35,7 +34,11 @@ export default function ManageCategories() {
         </Box>
         {openAddForm && (
           <Box>
-            <AddForm data={categories} title={"Categories"} />
+            <AddForm
+              data={categories}
+              title={"Categories"}
+              onClose={setOpenAddForm}
+            />
           </Box>
         )}
         <DataTable title="Categories" data={categories} />
