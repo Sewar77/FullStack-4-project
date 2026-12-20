@@ -38,17 +38,24 @@ export const useAuth = () => {
                 return;
             }
             const res = await api.post("/auth/login", { email, password });
-            toast.success(res.data.message);
+
             console.log(res);
 
             const role = res.data.user.role;
             if (role === "admin") {
                 navigate("/admin");
             } else if (role === "trader") {
-                navigate("/trader/dashboard");
+                if (res.data.user.status === "approved") {
+                    navigate("/trader/dashboard");
+                }
+                else {
+                    toast("please wait until admin approve your account")
+                    return
+                }
             } else {
                 navigate("/");
             }
+            toast.success(res.data.message);
         } catch (error) {
             console.log(error);
             toast.error(error?.response?.data.message)

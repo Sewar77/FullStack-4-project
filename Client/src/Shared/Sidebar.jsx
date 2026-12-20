@@ -40,6 +40,11 @@ export default function Sidebar() {
             <ListItemButton>Logout</ListItemButton>
           </ListItem>
           <ListItem>
+            <ListItemButton onClick={() => navigate("/")}>
+              View Website
+            </ListItemButton>
+          </ListItem>
+          <ListItem>
             <ListItemButton>Profile</ListItemButton>
           </ListItem>
         </List>

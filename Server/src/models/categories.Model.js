@@ -64,7 +64,13 @@ export const updateCategory = async ({ id, name, description, status, updated_at
     );
     return result.rows[0];
 };
-
+export const getPendingCategories = async () => {
+    const result = await pool.query(`
+    select * from categories
+where status='pending'
+    `)
+    return result.rows
+}
 // model where only db runs,
 // no logic, no validation, no everyhitng!
 // talk to db and get result!

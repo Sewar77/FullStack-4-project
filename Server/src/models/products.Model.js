@@ -83,3 +83,16 @@ export const getProductByCategoryName = async (name) => {
     return result.rows
 }
 //update 
+
+export const getPendingProducts = async () => {
+    const result = await pool.query(`
+    select p.*, c.name as category_name, u.name as created_by_user
+        from products p 
+        left join categories c
+        on c.id = p.category_id 
+        left join users u
+        on u.id = p.created_by       
+        where p.status='pending'
+    `)
+    return result.rows
+}

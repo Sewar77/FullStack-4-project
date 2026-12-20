@@ -41,9 +41,10 @@ export const createUserController = async (req, res) => {
                 message: "your account has not been created, try again later",
             });
         }
+        let message = role === "user" ? "accout created successfully" : "Please wait admin to approve your account"
         return res
             .status(201)
-            .json({ message: "accout created successfully", user: newUser });
+            .json({ message: message, user: newUser });
     } catch (error) {
         console.log(error);
         return res.status(500).json({ message: "internal server error" });
@@ -75,6 +76,7 @@ export const login = async (req, res) => {
             name: isExist.name,
             role: isExist.role,
             email: isExist.email,
+            status: isExist.status
         };
         const accessTokens = generateAccessTokens(user);
         const refreshTokens = generateRefreshTokens(user);

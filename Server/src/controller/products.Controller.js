@@ -3,6 +3,7 @@ import {
   deleteProduct,
   getAllApprovedProducts,
   getAllProducts,
+  getPendingProducts,
   getProductByCategoryName,
   getProductById,
 } from "../models/products.Model.js";
@@ -127,3 +128,15 @@ export const deleteProductController = async (req, res) => {
     return res.status(500).json({ message: "internal server error" });
   }
 };
+export const getPendingProductsController = async (req, res) => {
+  try {
+    const products = await getPendingProducts()
+    if (products.length === 0) {
+      return res.status(200).json({ message: "no pending productrs", products: [] })
+    }
+    return res.status(200).json({ message: "there are", products })
+  } catch (error) {
+    console.log(error)
+    return res.status(500).json({ message: "internal server error" })
+  }
+}

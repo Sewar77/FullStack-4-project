@@ -12,7 +12,7 @@ export const useCategories = () => {
             setLoading(false)
         } catch (error) {
             console.log(error)
-            setLoading(loading)
+            setLoading(false)
         }
     }
     const getAllApprovedCategories = async () => {
@@ -22,7 +22,7 @@ export const useCategories = () => {
             setLoading(false)
         } catch (error) {
             console.log(error)
-            setLoading(loading)
+            setLoading(false)
         }
     }
     const addCategory = async (data) => {

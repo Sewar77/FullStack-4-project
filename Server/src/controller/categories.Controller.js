@@ -1,4 +1,4 @@
-import { createCategory, deleteCategory, getAllApprovedCategories, getAllCategories, getCategoryByName, updateCategory } from "../models/categories.Model.js"
+import { createCategory, deleteCategory, getAllApprovedCategories, getAllCategories, getCategoryByName, getPendingCategories, updateCategory } from "../models/categories.Model.js"
 
 export const createCategoryController = async (req, res) => {
     try {
@@ -86,6 +86,18 @@ export const updateCategoryController = async (req, res) => {
             return res.status(404).json({ message: "category could not fe found to update" })
         }
         return res.status(200).json({ message: "category updated successfully", category })
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({ message: "internal server error" })
+    }
+}
+export const getPendingCategoriesController = async (req, res) => {
+    try {
+        const categories = await getPendingCategories()
+        if (categories.length === 0) {
+            return res.status(200).json({ message: "no pending categories", categories: [] })
+        }
+        return res.status(200).json({ message: "there are", categories })
     } catch (error) {
         console.log(error)
         return res.status(500).json({ message: "internal server error" })

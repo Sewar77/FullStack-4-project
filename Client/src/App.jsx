@@ -14,6 +14,7 @@ import ProtectRoute from "./lib/Routes/ProtectRoute";
 import Unauthorized from "./lib/Routes/Unautherized";
 import ManageCategories from "./Components/Admin/Manage/Categories/ManageCategories";
 import ManageProducts from "./Components/Admin/Manage/Products/ManageProducts";
+import ManageRequests from "./Components/Admin/Manage/Requests/ManageRequests";
 
 function App() {
   return (
@@ -47,6 +48,7 @@ function App() {
           <Route index element={<AdminDashboard />} />
           <Route path="categories" element={<ManageCategories />} />
           <Route path="products" element={<ManageProducts />} />
+          <Route path="requests" element={<ManageRequests />} />
         </Route>
       </Routes>
     </>
