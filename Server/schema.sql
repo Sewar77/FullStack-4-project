@@ -20,7 +20,11 @@ create table categories(
     status varchar(20) not null default 'approved' check (status in ('pending', 'approved', 'rejected')),
 	created_at timestamp default current_timestamp, 
 	updated_at timestamp default current_timestamp
+
 )
+ALTER TABLE categories ADD COLUMN created_by integer REFERENCES users(id) ON DELETE CASCADE;
+UPDATE categories SET created_by = 1 WHERE created_by IS NULL;
+ALTER TABLE categories ALTER COLUMN created_by SET NOT NULL;
 
 create table products(
     id serial primary key, 

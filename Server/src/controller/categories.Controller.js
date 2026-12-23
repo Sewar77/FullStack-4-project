@@ -1,4 +1,4 @@
-import { createCategory, deleteCategory, getAllApprovedCategories, getAllCategories, getCategoryByName, getPendingCategories, updateCategory } from "../models/categories.Model.js"
+import { createCategory, deleteCategory, getAllApprovedCategories, getAllCategories, getCategoryByName, getPendingCategories, updateCategory, updateCategoryStatus } from "../models/categories.Model.js"
 
 export const createCategoryController = async (req, res) => {
     try {
@@ -15,7 +15,8 @@ export const createCategoryController = async (req, res) => {
         if (role === "admin") {
             status = "approved";
         }
-        const newCategory = await createCategory({ name, description, status })
+        const created_by = req.user.id
+        const newCategory = await createCategory({ name, description, status, created_by })
         if (!newCategory) { //!{} , [].length
             return res.status(400).json({ message: "something went wrong in adding new category, please try again later" })
         }
@@ -98,6 +99,23 @@ export const getPendingCategoriesController = async (req, res) => {
             return res.status(200).json({ message: "no pending categories", categories: [] })
         }
         return res.status(200).json({ message: "there are", categories })
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({ message: "internal server error" })
+    }
+}
+export const updateCategoriesStatusController = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { newStatus } = req.body
+        // validation 
+        // debug 
+        const updated_at = new Date()
+        const user = await updateCategoryStatus({ id, newStatus, updated_at })
+        if (!user) {
+            return res.status(500).json({ message: "somethinng went wrong, user could not be updated!" })
+        }
+        return res.status(200).json({ message: "user staus updated", user })
     } catch (error) {
         console.log(error)
         return res.status(500).json({ message: "internal server error" })

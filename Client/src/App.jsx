@@ -15,6 +15,10 @@ import Unauthorized from "./lib/Routes/Unautherized";
 import ManageCategories from "./Components/Admin/Manage/Categories/ManageCategories";
 import ManageProducts from "./Components/Admin/Manage/Products/ManageProducts";
 import ManageRequests from "./Components/Admin/Manage/Requests/ManageRequests";
+import { TraderTheme } from "./Theme/TraderTheme";
+import TraderLayout from "./Components/Trader/TraderLayout";
+import TarderDashboard from "./Components/Trader/TraderDashboard";
+import CategoriesTrader from "./Components/Trader/Manage/ManageCategories/CategoriesTrader";
 
 function App() {
   return (
@@ -49,6 +53,22 @@ function App() {
           <Route path="categories" element={<ManageCategories />} />
           <Route path="products" element={<ManageProducts />} />
           <Route path="requests" element={<ManageRequests />} />
+        </Route>
+        {/* trader routes */}
+        <Route
+          path="/trader"
+          element={
+            <ProtectRoute allowedRoles={["trader"]}>
+              <ThemeProvider theme={TraderTheme}>
+                <CssBaseline />
+                <TraderLayout />
+              </ThemeProvider>
+            </ProtectRoute>
+          }
+        >
+          <Route index path="dashboard" element={<TarderDashboard />} />
+          <Route path="categories" element={<CategoriesTrader />} />
+          {/* <Route path="products" element={< />} /> */}
         </Route>
       </Routes>
     </>

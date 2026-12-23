@@ -8,9 +8,12 @@ import AddForm from "../../AdminComponents/Forms/AddForm";
 import ConfirmDeleteModal from "../../AdminComponents/Modal/ConfirmDeleteModal";
 export default function ManageCategories() {
   const { categories, getAllCategories } = useCategories();
+
   useEffect(() => {
     getAllCategories();
   }, []);
+  console.log(categories);
+
   const [openAddForm, setOpenAddForm] = useState(false);
   const handlCick = () => {
     setOpenAddForm(!openAddForm);

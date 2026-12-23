@@ -78,7 +78,6 @@ export default function EditModal({
           <Typography variant="h3">Edit {title}</Typography>
           {fields.map((field) => {
             const isStatus = field === "status";
-
             return (
               <TextField
                 key={field}

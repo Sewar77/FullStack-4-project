@@ -53,6 +53,8 @@ export const updateUserStatusController = async (req, res) => {
     try {
         const { id } = req.params;
         const { newStatus } = req.body
+        console.log(req.body);
+
         // validation 
         // debug 
         const user = await updateUserStatus(id, newStatus)

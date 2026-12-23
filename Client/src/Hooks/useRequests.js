@@ -1,5 +1,6 @@
 import { useState, useCallback } from "react";
 import api from "../api";
+import toast from "react-hot-toast";
 
 export const useRequests = () => {
     const [requests, setRequests] = useState([]);
@@ -31,5 +32,15 @@ export const useRequests = () => {
         }
     }, []);
 
-    return { requests, loading, error, getRequests };
+    const editUserStatus = async (id, newStatus) => {
+        try {
+            const res = await api.patch(`/user/${id}`, { newStatus })
+            setLoading(false)
+            toast.success(res.data.message)
+        } catch (error) {
+            console.log(error);
+            setLoading(false);
+        }
+    }
+    return { requests, loading, error, getRequests, editUserStatus };
 };

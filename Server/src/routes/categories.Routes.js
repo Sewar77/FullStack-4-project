@@ -1,5 +1,5 @@
 import express from "express";
-import { createCategoryController, deleteCategoryController, getAllCategoriesController, getPendingCategoriesController, updateCategoryController } from "../controller/categories.Controller.js";
+import { createCategoryController, deleteCategoryController, getAllCategoriesController, getPendingCategoriesController, updateCategoriesStatusController, updateCategoryController } from "../controller/categories.Controller.js";
 import { validate } from "../middleware/validate.Middleware.js";
 import { categoriesSchema } from "../validation/categories.Validation.js";
 import { protect } from "../middleware/protect.Middleware.js";
@@ -11,6 +11,7 @@ route.get(`/categories/pending`, protect, allwedRoles('admin'), getPendingCatego
 route.get("/approved/categories", getAllCategoriesController)
 route.delete('/category/:id', protect, allwedRoles("admin"), deleteCategoryController)
 route.put('/category/:id', protect, allwedRoles("admin"), updateCategoryController)
+route.put('/category-status/:id', protect, allwedRoles("admin"), updateCategoriesStatusController)
 export default route;
 
 

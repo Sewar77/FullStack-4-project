@@ -65,8 +65,6 @@ export const useAuth = () => {
     const authMe = async () => {
         try {
             const res = await api.get('/auth/me')
-            console.log(res);
-
             setCurrentUser(res.data.currentUser)
             setLoading(false)
         } catch (error) {

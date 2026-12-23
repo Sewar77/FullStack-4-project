@@ -7,6 +7,7 @@ import authRoutes from "./src/routes/auth.Routes.js"
 import cors from "cors"
 import cookieParser from "cookie-parser"
 import helmet from "helmet"
+import traderRoutes from "./src/routes/trader.Routes.js"
 dotenv.config()
 
 const app = express()
@@ -25,6 +26,7 @@ app.use('/api', categoryRoutes)
 app.use('/api', authRoutes)
 app.use('/api', userRoutes)
 app.use('/api', productRoutes)
+app.use('/api', traderRoutes)
 
 app.listen(port, () => {
     console.log("server is working")

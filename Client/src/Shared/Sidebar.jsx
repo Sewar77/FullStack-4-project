@@ -1,8 +1,16 @@
 import { Box, List, ListItem, ListItemButton } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../Hooks/useAuth";
+import { useEffect } from "react";
 
 export default function Sidebar() {
   const navigate = useNavigate();
+  const { currentUser, authMe } = useAuth();
+  useEffect(() => {
+    authMe();
+  }, []);
+  console.log(currentUser);
+
   return (
     <>
       <Box
@@ -17,35 +25,47 @@ export default function Sidebar() {
           <ListItem>
             <ListItemButton>Home</ListItemButton>
           </ListItem>
+          {currentUser.role === "admin" && (
+            <ListItem>
+              <ListItemButton>Manage Users</ListItemButton>
+            </ListItem>
+          )}
           <ListItem>
-            <ListItemButton>Manage Users</ListItemButton>
-          </ListItem>
-          <ListItem>
-            <ListItemButton onClick={() => navigate("/admin/products")}>
+            <ListItemButton
+              onClick={() => navigate(`/${currentUser.role}/products`)}
+            >
               Manage Products
             </ListItemButton>
           </ListItem>
           <ListItem>
-            <ListItemButton onClick={() => navigate("/admin/categories")}>
+            <ListItemButton
+              onClick={() => navigate(`/${currentUser.role}/categories`)}
+            >
               Manage Categories
             </ListItemButton>
           </ListItem>
-          <ListItem>
-            <ListItemButton>Manage Messages</ListItemButton>
-          </ListItem>
-          <ListItem>
-            <ListItemButton>Manage Requests</ListItemButton>
-          </ListItem>
+          {currentUser.role === "admin" && (
+            <>
+              <ListItem>
+                <ListItemButton>Manage Messages</ListItemButton>
+              </ListItem>
+              <ListItem>
+                <ListItemButton onClick={() => navigate("/admin/requests")}>
+                  Manage Requests
+                </ListItemButton>
+              </ListItem>
+            </>
+          )}
           <ListItem>
             <ListItemButton>Logout</ListItemButton>
+          </ListItem>
+          <ListItem>
+            <ListItemButton>Profile</ListItemButton>
           </ListItem>
           <ListItem>
             <ListItemButton onClick={() => navigate("/")}>
               View Website
             </ListItemButton>
-          </ListItem>
-          <ListItem>
-            <ListItemButton>Profile</ListItemButton>
           </ListItem>
         </List>
       </Box>

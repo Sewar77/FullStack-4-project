@@ -20,20 +20,22 @@ import { useCategories } from "../../../Hooks/useCategories";
 import ConfirmDeleteModal from "./Modal/ConfirmDeleteModal";
 import EditModal from "./Modal/EditModal";
 import { useProducts } from "../../../Hooks/useProducts";
+import { useRequests } from "../../../Hooks/useRequests";
+import RequestsModal from "./Modal/RequestsModal";
 export default function DataTable({ data = [], title }) {
   const dataHead = data.length > 0 ? Object.keys(data[0]) : [];
-  const [item, setItem] = useState("");
-  const { deleteCategory, updateCategory } = useCategories();
-  const { deleteProduct } = useProducts();
-  const handleDelete = () => {
-    console.log(item, title);
+  console.log(data);
 
+  const [item, setItem] = useState("");
+  const { deleteCategory, updateCategory, updateCategoryStatus } =
+    useCategories();
+  const { deleteProduct } = useProducts();
+  const { editUserStatus } = useRequests();
+  const handleDelete = () => {
     if (item && title === "Categories") {
-      console.log(item);
       deleteCategory(item);
     }
     if (item && title === "Products") {
-      console.log(item);
       deleteProduct(item);
     }
     setItem("");
@@ -43,8 +45,20 @@ export default function DataTable({ data = [], title }) {
     if (title === "Categories") {
       updateCategory(id, newData);
     }
+
     if (title === "Products") {
       updateCategory(id, newData);
+    }
+    if (title === "Requests") {
+      console.log(editedItem);
+      if (editedItem.requestType === "categories") {
+        console.log("newData", newData);
+
+        updateCategoryStatus(id, newData);
+      }
+      if (editedItem.requestType === "users") {
+        editUserStatus(id, newData.status);
+      }
     }
     setEditedItem("");
     setOpenEditModal(false);
@@ -163,13 +177,25 @@ export default function DataTable({ data = [], title }) {
         item={title}
         handleConfirmDelete={handleDelete}
       />
-      <EditModal
-        open={openEditModal}
-        handleClose={() => setOpenEditModal(false)}
-        title={"Categories"}
-        data={editedItem}
-        handleEdit={handleEdit}
-      />
+      {title === "Requests" ? (
+        <>
+          <RequestsModal
+            open={openEditModal}
+            handleClose={() => setOpenEditModal(false)}
+            title={"Requests"}
+            data={editedItem}
+            handleEdit={handleEdit}
+          />
+        </>
+      ) : (
+        <EditModal
+          open={openEditModal}
+          handleClose={() => setOpenEditModal(false)}
+          title={"Categories"}
+          data={editedItem}
+          handleEdit={handleEdit}
+        />
+      )}
     </>
   );
 }
