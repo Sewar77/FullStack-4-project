@@ -20,7 +20,7 @@ const formData = {
     "category_id",
     "status",
   ],
-  Users: [],
+  Users: ["role"],
 };
 export default function EditModal({
   data,
@@ -31,6 +31,8 @@ export default function EditModal({
 }) {
   const dataHead = data.length > 0 ? Object.keys(data[0]) : [];
   const fields = formData[title] || [];
+  console.log(fields);
+
   const style = {
     position: "absolute",
     top: "50%",
@@ -53,8 +55,6 @@ export default function EditModal({
       fields.forEach((field) => {
         initData[field] = data[field] ?? "";
       }); // copy
-      console.log(initData);
-
       setNewData(initData);
     }
   }, [data, open, title]);
@@ -78,10 +78,11 @@ export default function EditModal({
           <Typography variant="h3">Edit {title}</Typography>
           {fields.map((field) => {
             const isStatus = field === "status";
+            const isRole = field === "role";
             return (
               <TextField
                 key={field}
-                select={isStatus}
+                select={isStatus || isRole}
                 label={field}
                 name={field}
                 type={["price", "stock"].includes(field) ? "number" : "text"}
@@ -100,6 +101,17 @@ export default function EditModal({
                     Pending
                   </MenuItem>,
                 ]}
+                {isRole && [
+                  <MenuItem key="Admin" value="admin">
+                    Admin
+                  </MenuItem>,
+                  <MenuItem key="User" value="user">
+                    User
+                  </MenuItem>,
+                  <MenuItem key="Tarder" value="trader">
+                    Trader
+                  </MenuItem>,
+                ]}
               </TextField>
             );
           })}
@@ -108,7 +120,7 @@ export default function EditModal({
             Edit {title}
           </Button>
           <Button variant="contained" onClick={handleClose}>
-            Cncel
+            Cancel
           </Button>
         </Box>
       </Modal>

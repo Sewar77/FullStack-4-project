@@ -21,7 +21,7 @@ const refreshApi = axios.create({
 
 let refreshPromise = null;
 
-const EXCLUDED_PATHS = ["/auth/login", "/auth/register", "/auth/refresh"];
+const EXCLUDED_PATHS = ["/auth/login", "/auth/register", "/auth/refresh", "/auth/logout"];
 
 api.interceptors.response.use(
     (response) => response,

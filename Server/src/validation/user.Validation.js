@@ -8,3 +8,12 @@ export const updateUserStatusSchema = Joi.object({
         })
 
 })
+
+export const updateUserRoleSchema = Joi.object({
+    newRole: Joi.string()
+        .valid("admin", "trader", "user")
+        .default("user").messages({
+            "any.only": "role should be one of: user, trader, admin"
+        })
+
+})

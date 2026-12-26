@@ -72,6 +72,17 @@ export const useAuth = () => {
             setLoading(false)
         }
     }
+    const logout = async () => {
+        try {
+            const res = await api.post('/auth/logout')
+            setCurrentUser({})
+            navigate('/')
+            setLoading(false)
+        } catch (error) {
+            console.error(error);
+            setLoading(false)
+        }
+    }
 
-    return { register, login, authMe, currentUser, loading };
+    return { register, login, authMe, currentUser, loading, logout };
 };

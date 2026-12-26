@@ -243,3 +243,28 @@ export const authMe = async (req, res) => {
         });
     }
 };
+
+export const logout = async (req, res) => {
+    try {
+        const deleteTokens = await saveRefrshTokens("", req.user.id);
+        // Logout example matching your cookie setup
+        res.clearCookie("accessTokens", {
+            httpOnly: true,
+            sameSite: "lax",
+            secure: process.env.NODE_ENV === "production",
+
+        });
+        res.clearCookie("refreshTokens", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production", // Fixed typo
+            sameSite: "strict", // Fixed camelCase & changed "static" to "strict"
+        });
+        return res.status(200).json({ message: "logout successfully" })
+    } catch (error) {
+        console.error(error);
+
+        return res.status(500).json({
+            message: "Internal server error",
+        });
+    }
+}

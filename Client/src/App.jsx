@@ -19,6 +19,7 @@ import { TraderTheme } from "./Theme/TraderTheme";
 import TraderLayout from "./Components/Trader/TraderLayout";
 import TarderDashboard from "./Components/Trader/TraderDashboard";
 import CategoriesTrader from "./Components/Trader/Manage/ManageCategories/CategoriesTrader";
+import ManageUsers from "./Components/Admin/Manage/Users/ManageUsers";
 
 function App() {
   return (
@@ -50,6 +51,7 @@ function App() {
           }
         >
           <Route index element={<AdminDashboard />} />
+          <Route path="users" element={<ManageUsers />} />
           <Route path="categories" element={<ManageCategories />} />
           <Route path="products" element={<ManageProducts />} />
           <Route path="requests" element={<ManageRequests />} />

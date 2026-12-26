@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 export default function Sidebar() {
   const navigate = useNavigate();
-  const { currentUser, authMe } = useAuth();
+  const { currentUser, authMe, logout } = useAuth();
   useEffect(() => {
     authMe();
   }, []);
@@ -27,7 +27,9 @@ export default function Sidebar() {
           </ListItem>
           {currentUser.role === "admin" && (
             <ListItem>
-              <ListItemButton>Manage Users</ListItemButton>
+              <ListItemButton onClick={() => navigate(`/admin/users`)}>
+                Manage Users
+              </ListItemButton>
             </ListItem>
           )}
           <ListItem>
@@ -57,7 +59,7 @@ export default function Sidebar() {
             </>
           )}
           <ListItem>
-            <ListItemButton>Logout</ListItemButton>
+            <ListItemButton onClick={() => logout()}>Logout</ListItemButton>
           </ListItem>
           <ListItem>
             <ListItemButton>Profile</ListItemButton>

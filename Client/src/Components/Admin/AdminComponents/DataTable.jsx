@@ -22,6 +22,7 @@ import EditModal from "./Modal/EditModal";
 import { useProducts } from "../../../Hooks/useProducts";
 import { useRequests } from "../../../Hooks/useRequests";
 import RequestsModal from "./Modal/RequestsModal";
+import { useUsers } from "../../../Hooks/useUsers";
 export default function DataTable({ data = [], title }) {
   const dataHead = data.length > 0 ? Object.keys(data[0]) : [];
   console.log(data);
@@ -31,12 +32,16 @@ export default function DataTable({ data = [], title }) {
     useCategories();
   const { deleteProduct } = useProducts();
   const { editUserStatus } = useRequests();
+  const { deleteUsers, editUserRole } = useUsers();
   const handleDelete = () => {
     if (item && title === "Categories") {
       deleteCategory(item);
     }
     if (item && title === "Products") {
       deleteProduct(item);
+    }
+    if (item && title === "Users") {
+      deleteUsers(item);
     }
     setItem("");
     setOpen(false);
@@ -48,6 +53,9 @@ export default function DataTable({ data = [], title }) {
 
     if (title === "Products") {
       updateCategory(id, newData);
+    }
+    if (title === "Users") {
+      editUserRole(id, newData);
     }
     if (title === "Requests") {
       console.log(editedItem);
@@ -66,10 +74,20 @@ export default function DataTable({ data = [], title }) {
   const formatValue = (value, header, idx) => {
     if (value === null) return "-";
     const dates = ["created_at", "updated_at"];
+
     const statusColor = {
       approved: "success",
       pending: "warning",
       rejected: "error",
+    };
+    const roleColor = {
+      admin: "error",
+      trader: "warning",
+      user: "info",
+    };
+    const acrhiveColor = {
+      true: "secondary",
+      false: "info",
     };
     if (dates.includes(header)) {
       return new Date(value).toLocaleString();
@@ -81,11 +99,25 @@ export default function DataTable({ data = [], title }) {
     if (header === "status") {
       return <Chip label={value} color={statusColor[value].toLowerCase()} />;
     }
+    if (header === "role" || header === "user_role") {
+      return <Chip label={value} color={roleColor[value].toLowerCase()} />;
+    }
+
+    if (header === "is_acrhived") {
+      return (
+        <Chip
+          label={true ? "archived" : "not acrihved"}
+          color={acrhiveColor[value]}
+        />
+      );
+    }
+
     return value;
   };
   const [open, setOpen] = useState(false);
   const [openEditModal, setOpenEditModal] = useState(false);
   const [editedItem, setEditedItem] = useState({});
+  const excludedHeaders = ["category_id", "created_by"];
   return (
     <>
       {dataHead.length === 0 && <Typography>NO PRODUCTS</Typography>}
@@ -191,7 +223,7 @@ export default function DataTable({ data = [], title }) {
         <EditModal
           open={openEditModal}
           handleClose={() => setOpenEditModal(false)}
-          title={"Categories"}
+          title={title === "Categories" ? "Categories" : "Users"}
           data={editedItem}
           handleEdit={handleEdit}
         />

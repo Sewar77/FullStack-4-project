@@ -22,6 +22,8 @@ export const useProducts = () => {
         try {
             const res = await api.get("/products");
             setProducts(res.data.products);
+            console.log(res.data.products);
+
             setLoading(false);
         } catch (error) {
             setLoading(false);

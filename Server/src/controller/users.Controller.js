@@ -1,4 +1,4 @@
-import { deleteUser, getAllUsers, getPendingUsers, getUserByEmail, getUserById, updateUserStatus } from "../models/user.Model.js"
+import { deleteUser, getAllUsers, getPendingUsers, getUserByEmail, getUserById, updateUserRole, updateUserStatus } from "../models/user.Model.js"
 export const getAllUsersController = async (req, res) => {
     try {
         const users = await getAllUsers()
@@ -67,7 +67,25 @@ export const updateUserStatusController = async (req, res) => {
         return res.status(500).json({ message: "internal server error" })
     }
 }
+export const updateUserRoleController = async (req, res) => {
+    try {
+        const { id } = req.params;
+        console.log(req.body);
 
+        const { newRole } = req.body
+
+        // validation 
+        // debug 
+        const user = await updateUserRole(id, newRole)
+        if (!user) {
+            return res.status(500).json({ message: "somethinng went wrong, user could not be updated!" })
+        }
+        return res.status(200).json({ message: "user role updated", user })
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({ message: "internal server error" })
+    }
+}
 export const getPendingUsersController = async (req, res) => {
     try {
         const users = await getPendingUsers()
